@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/**/*.py": {
+      "excludeFiles": "{__pycache__/**,*.log}"
+    }
+  }
+}

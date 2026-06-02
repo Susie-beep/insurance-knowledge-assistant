@@ -64,7 +64,22 @@ python web_app.py
 http://127.0.0.1:7860/
 ```
 
-首次启动会根据 `docs/` 生成 `local_index.json`。该文件是运行缓存，已在 `.gitignore` 中忽略。
+仓库中包含预生成的 `local_index.json`，用于 Vercel Serverless 环境快速冷启动。更新 `docs/` 后，建议在本地删除并重新生成该文件，再提交。
+
+## Vercel 部署
+
+Vercel 不运行 `python web_app.py` 这种常驻 HTTP 服务。本仓库已经适配为：
+
+- `index.html`：静态前端
+- `api/chat.py`：Vercel Python Serverless Function
+
+在 Vercel 导入 GitHub 仓库后，配置环境变量：
+
+```text
+DASHSCOPE_API_KEY=你的 DashScope API Key
+```
+
+其他构建设置保持默认即可。
 
 ## 可配置项
 

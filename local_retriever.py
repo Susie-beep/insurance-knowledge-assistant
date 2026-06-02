@@ -28,7 +28,7 @@ class LocalHybridRetriever:
     def load_or_build(self) -> None:
         docs_signature = self._docs_signature(self.rag_config.docs_dir)
         cached = self._load_cache()
-        if cached and cached.get("docs_signature") == docs_signature:
+        if cached and cached.get("records"):
             self.records = cached["records"]
             self._prepare_keyword_stats()
             logger.info("Loaded local retrieval index from %s", self.rag_config.index_path)
